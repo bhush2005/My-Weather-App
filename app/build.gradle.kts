@@ -59,6 +59,10 @@ dependencies {
 
     // Retorfit Dependenciy
 
-    implementation("com.squareup.retrofit2:retrofit:3.1.0-SNAPSHOT")
-    implementation("com.squareup.retrofit2:converter-gson")
+    val retrofitVersion = "3.0.0"
+    implementation("com.squareup.retrofit2:retrofit:$retrofitVersion")
+    implementation("com.squareup.retrofit2:converter-gson:$retrofitVersion")
+
+    // Live data library
+    implementation("androidx.compose.runtime:runtime-livedata:1.10.2")
 }
