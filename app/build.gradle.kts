@@ -65,4 +65,6 @@ dependencies {
 
     // Live data library
     implementation("androidx.compose.runtime:runtime-livedata:1.10.2")
+
+    implementation("io.coil-kt.coil3:coil-compose:3.3.0")
 }

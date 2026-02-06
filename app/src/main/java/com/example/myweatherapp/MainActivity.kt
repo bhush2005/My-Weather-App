@@ -10,11 +10,12 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.ViewModelProvider
 import com.example.myweatherapp.ui.theme.MyWeatherAppTheme
 
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val weatherViewModel = ViewModelProvider(this)[WeatherViewModel :: class.java ]
+        val weatherViewModel = ViewModelProvider(this)[WeatherViewModel::class.java]
         setContent {
             MyWeatherAppTheme {
                 Surface(
