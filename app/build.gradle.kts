@@ -57,8 +57,7 @@ dependencies {
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
 
-    // Retorfit Dependenciy
-
+    // Retorfit Dependency
     val retrofitVersion = "3.0.0"
     implementation("com.squareup.retrofit2:retrofit:$retrofitVersion")
     implementation("com.squareup.retrofit2:converter-gson:$retrofitVersion")
@@ -66,5 +65,5 @@ dependencies {
     // Live data library
     implementation("androidx.compose.runtime:runtime-livedata:1.10.2")
 
-    implementation("io.coil-kt.coil3:coil-compose:3.3.0")
+    implementation("io.coil-kt:coil-compose:2.6.0")
 }

@@ -1,18 +1,19 @@
 package com.example.myweatherapp
 
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -26,15 +27,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import coil3.compose.AsyncImage
 import com.example.myweatherapp.API.NetworkResponse
-import com.example.myweatherapp.API.WeatherModel
+
 
 
 @Composable
@@ -46,138 +46,95 @@ fun WeatherPage(viewModel: WeatherViewModel) {
 
     val keyboardController = LocalSoftwareKeyboardController.current
 
-    Column(
+    Box(
         modifier = Modifier
-            .fillMaxWidth()
-            .padding(8.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
+            .fillMaxSize()
+            .background(
+                Brush.verticalGradient(
+                    colors = listOf(
+                        Color(0xFF56CCF2),
+                        Color(0xFF2F80ED)
 
-        //SearchBar and Search Icon
-        Row(
+                    )
+                )
+            )
+    ){
+        Image(
+            painter = painterResource(R.drawable.img_3),
+            contentDescription = "App background image",
+            contentScale = ContentScale.Crop,
+            modifier = Modifier
+                .matchParentSize()
+        )
+
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(Color.Black.copy(alpha = 0.10f))
+        )
+
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceEvenly
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            OutlinedTextField(
-                modifier = Modifier.weight(1f),
-                value = city,
-                onValueChange = { city = it },
-                label = { Text( text = "Search for any location") }
-            )
 
-            IconButton(
-                onClick = {
-                    viewModel.getData(city)
-                    keyboardController?.hide()
-                }
+            Spacer(modifier = Modifier.height(40.dp))
+
+
+            //SearchBar and Search Icon
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceEvenly
             ) {
-                Icon(imageVector = Icons.Default.Search,
-                    contentDescription = "Search for any location")
-            }
-        }
-        when(val result = weatherResult.value){
-            is NetworkResponse.Error ->{
-                Text(text = result.message)
-            }
-            NetworkResponse.Loading ->{
-                CircularProgressIndicator()
-            }
-            is NetworkResponse.Success ->{
-                WeatherDetails(data = result.data)
-            }
-            null ->{}
-        }
-    }
-}
+                OutlinedTextField(
+                    modifier = Modifier.weight(1f),
+                    value = city,
+                    onValueChange = { city = it },
+                    label = {
+                        Text(text = "Search for any location")
+                    },
 
-@Composable
-fun WeatherDetails(data : WeatherModel){
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 8.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.Start,
-            verticalAlignment = Alignment.Bottom
-        ) {
-            Icon(
-                imageVector = Icons.Default.LocationOn,
-                contentDescription = "Location icon",
-                modifier = Modifier.size(40.dp)
-            )
-            Text(text = data.location.name, fontSize = 30.sp)
-            Spacer(modifier = Modifier.width(8.dp))
-            Text(text = data.location.country, fontSize = 18.sp, color = Color.Gray)
+                    leadingIcon = {
+                        Icon(
+                            imageVector = Icons.Default.LocationOn,
+                            contentDescription = "Location leading Icon"
+                        )
+                    }
+                )
 
-        }
-        Spacer(modifier = Modifier.height(8.dp))
-        Text(
-            text = "${data.current.temp_c} ° C",
-            fontSize = 56.sp,
-            fontWeight = FontWeight.Bold,
-            textAlign = TextAlign.Center
-            )
-
-        AsyncImage(
-            modifier = Modifier.size(160.dp),
-            model = "https:${data.current.condition.icon}".replace("64x64", "128x128"),
-            contentDescription = "Condition icon"
-        )
-        Text(
-            text = data.current.condition.text,
-            fontSize = 20.sp,
-            textAlign = TextAlign.Center
-        )
-        Spacer(modifier = Modifier.height(8.dp))
-
-        Card {
-            Column(
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceAround
+                IconButton(
+                    onClick = {
+                        viewModel.getData(city)
+                        keyboardController?.hide()
+                    }
                 ) {
-                    WeatherKeyVal("Humidity", data.current.humidity.toString())
-                    WeatherKeyVal("Wind Speed", "${data.current.wind_kph} km/h")
+                    Icon(
+                        imageVector = Icons.Default.Search,
+                        contentDescription = "Search for any location"
+                    )
+                }
+            }
+            when (val result = weatherResult.value) {
+                is NetworkResponse.Error -> {
+                    Text(text = result.message)
                 }
 
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceAround
-                ) {
-                    WeatherKeyVal("UV", data.current.uv.toString())
-                    WeatherKeyVal("Participation", "${data.current.precip_mm} mm")
+                NetworkResponse.Loading -> {
+                    CircularProgressIndicator()
                 }
 
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceAround
-                ) {
-                    val dateTime = data.location.localtime.split(" ")
-                    WeatherKeyVal("Local Date", dateTime[0])
-                    WeatherKeyVal("Local Time", dateTime[1])
-
+                is NetworkResponse.Success -> {
+                    WeatherDetails(data = result.data)
                 }
 
+                null -> {}
             }
         }
     }
 }
 
-@Composable
-fun WeatherKeyVal(key : String, value : String) {
-    Column(
-        modifier = Modifier.padding(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text(text = value)
-        Text(text = key)
-    }
-}
