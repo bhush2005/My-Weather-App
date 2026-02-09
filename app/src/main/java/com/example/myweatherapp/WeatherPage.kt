@@ -99,6 +99,8 @@ fun WeatherPage(viewModel: WeatherViewModel) {
                         Text(text = "Search for any location")
                     },
 
+                    maxLines = 1,
+
                     leadingIcon = {
                         Icon(
                             imageVector = Icons.Default.LocationOn,
@@ -131,7 +133,6 @@ fun WeatherPage(viewModel: WeatherViewModel) {
                 is NetworkResponse.Success -> {
                     WeatherDetails(data = result.data)
                 }
-
                 null -> {}
             }
         }

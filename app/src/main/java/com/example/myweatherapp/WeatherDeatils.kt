@@ -37,7 +37,7 @@ fun WeatherDetails(data: WeatherModel) {
 
     Box(
         modifier = Modifier.fillMaxSize()
-    ){
+    ) {
         Spacer(modifier = Modifier.height(10.dp))
 
         Column(
@@ -63,7 +63,6 @@ fun WeatherDetails(data: WeatherModel) {
                 Text(text = data.location.name, fontSize = 30.sp)
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(text = data.location.country, fontSize = 18.sp, color = Color.Gray)
-
             }
 
             Spacer(modifier = Modifier.height(10.dp))
@@ -73,6 +72,12 @@ fun WeatherDetails(data: WeatherModel) {
                 text = "${data.current.temp_c} ° C",
                 fontSize = 56.sp,
                 fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center
+            )
+
+            Text(
+                text = "Feels like ${data.current.feelslike_c}",
+                color = Color.DarkGray,
                 textAlign = TextAlign.Center
             )
 
@@ -93,60 +98,68 @@ fun WeatherDetails(data: WeatherModel) {
             Spacer(modifier = Modifier.height(20.dp))
 
 
-                //Other weather parameters Card
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    elevation = CardDefaults.cardElevation(
-                        defaultElevation = 10.dp
-                    )
+            //Other weather parameters Card
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                elevation = CardDefaults.cardElevation(
+                    defaultElevation = 10.dp
+                )
+            ) {
+                Box(
+                    modifier = Modifier.fillMaxWidth()
                 ) {
+
+                    Image(
+                        painter = painterResource(R.drawable.img_2),
+                        contentDescription = "Card image",
+                        modifier = Modifier
+                            .matchParentSize(),
+                        contentScale = ContentScale.Crop
+                    )
                     Box(
+                        modifier = Modifier
+                            .matchParentSize()
+                            .background(Color.Black.copy(alpha = 0.0f))
+                    )
+
+                    Column(
                         modifier = Modifier.fillMaxWidth()
-                    ){
-
-                        Image(
-                            painter = painterResource(R.drawable.img_2),
-                            contentDescription = "Card image",
-                            modifier = Modifier
-                                .matchParentSize(),
-                            contentScale = ContentScale.Crop)
-                        Box(
-                            modifier = Modifier
-                                .matchParentSize()
-                                .background(Color.Black.copy(alpha = 0.0f))
-                        )
-
-                        Column(
-                            modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceAround
                         ) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceAround
-                            ) {
-                                WeatherKeyVal("Humidity", data.current.humidity)
-                                WeatherKeyVal("Wind Speed", data.current.wind_kph + "km/h")
-                            }
+                            WeatherKeyVal("Humidity", data.current.humidity)
+                            WeatherKeyVal("Wind Speed", data.current.wind_kph + "km/h")
+                        }
 
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceAround
-                            ) {
-                                WeatherKeyVal("UV", data.current.uv)
-                                WeatherKeyVal("Participation", data.current.precip_mm + "mm")
-                            }
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceAround
+                        ) {
+                            WeatherKeyVal("UV", data.current.uv)
+                            WeatherKeyVal("Participation", data.current.precip_mm + "mm")
+                        }
 
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceAround
-                            ) {
-                                val dateTime = data.location.localtime.split(" ")
-                                WeatherKeyVal("Local Date", dateTime[0])
-                                WeatherKeyVal("Local Time", dateTime[1])
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceAround
+                        ) {
+                            val dateTime = data.location.localtime.split(" ")
+                            WeatherKeyVal("Local Date", dateTime[0])
+                            WeatherKeyVal("Local Time", dateTime[1])
 
-                            }
                         }
                     }
                 }
+            }
+
+            Spacer(modifier = Modifier.height(10.dp))
+            Text(
+                text = "Last Updated: ${data.current.last_updated}",
+                color = Color.DarkGray,
+                textAlign = TextAlign.Center
+            )
         }
     }
 }
@@ -159,7 +172,8 @@ fun WeatherKeyVal(key: String, value: String) {
     ) {
         Text(
             text = value,
-            fontWeight = FontWeight.SemiBold)
+            fontWeight = FontWeight.SemiBold
+        )
         Text(text = key)
     }
 }
